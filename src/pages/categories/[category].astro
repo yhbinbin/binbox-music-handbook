@@ -1,0 +1,50 @@
+---
+import HandbookLayout from "../../layouts/HandbookLayout.astro";
+import { categories } from "../../lib/content/categories";
+import { articleUrl, publishedArticles } from "../../lib/content/articles";
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { category: category.id },
+    props: { category },
+  }));
+}
+const { category } = Astro.props;
+const articles = (await publishedArticles()).filter(
+  (article) => article.data.category === category.id,
+);
+---
+
+<HandbookLayout title={category.zh}>
+  <div class="breadcrumbs">
+    <a href="/">首页</a> / 知识分类
+  </div>
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">{category.title.toUpperCase()}</p>
+      <h1>{category.zh}</h1>
+      <p>章节目录 / {articles.length} 篇文章</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-heading">
+      <h2>
+        文章 <small>ARTICLES</small>
+      </h2>
+    </div>
+    {articles.length ? (
+      <ul class="article-list">
+        {articles.map((article) => (
+          <li>
+            <a href={articleUrl(article.id)}>
+              <strong>{article.data.title}</strong>
+              <small>{article.data.description}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="empty-state">此分类尚无已发布文章，内容将随学习逐步积累。</p>
+    )}
+  </section>
+</HandbookLayout>

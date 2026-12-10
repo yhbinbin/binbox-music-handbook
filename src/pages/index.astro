@@ -1,0 +1,88 @@
+---
+import HandbookLayout from "../layouts/HandbookLayout.astro";
+import { categories } from "../lib/content/categories";
+import { articleUrl, publishedArticles } from "../lib/content/articles";
+const articles = await publishedArticles();
+const recent = [...articles]
+  .sort((a, b) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf())
+  .slice(0, 5);
+---
+
+<HandbookLayout title="首页">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">PERSONAL MUSIC PRODUCTION ENCYCLOPEDIA</p>
+      <h1>音乐知识手册</h1>
+      <p>记录、理解与实践电子音乐制作。</p>
+    </div>
+    <span class="status">● SYSTEM ONLINE</span>
+  </div>
+  <section class="section">
+    <div class="section-heading">
+      <h2>
+        知识分类 <small>KNOWLEDGE INDEX</small>
+      </h2>
+      <span>01 — 10</span>
+    </div>
+    <div class="category-grid">
+      {categories.map((category, index) => (
+        <a class="category-item" href={`/categories/${category.id}/`}>
+          <span class="category-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span>
+            <strong>{category.zh}</strong>
+            <small>{category.title}</small>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <div class="home-columns">
+    <section class="section">
+      <div class="section-heading">
+        <h2>
+          最近更新 <small>RECENTLY UPDATED</small>
+        </h2>
+      </div>
+      {recent.length ? (
+        <ul class="article-list">
+          {recent.map((article) => (
+            <li>
+              <a href={articleUrl(article.id)}>
+                <strong>{article.data.title}</strong>
+                <small>{article.data.description}</small>
+              </a>
+              <time datetime={article.data.updatedAt.toISOString()}>
+                {article.data.updatedAt.toISOString().slice(0, 10)}
+              </time>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>暂无已发布文章。</p>
+      )}
+    </section>
+    <section class="section">
+      <div class="section-heading">
+        <h2>
+          组件实验室 <small>COMPONENT LAB</small>
+        </h2>
+      </div>
+      <p>探索用于解释音乐概念的交互式可视化组件。</p>
+      <a class="text-link" href="/lab/">
+        打开实验室 →
+      </a>
+    </section>
+  </div>
+  <div slot="aside">
+    <p class="panel-label">QUICK ACCESS / 快速访问</p>
+    <a href="/categories/instruments/">设备资料库 →</a>
+    <a href="/lab/">组件实验室 →</a>
+    <div class="aside-note">
+      <strong>关于本手册</strong>
+      <p>以内容为中心，逐步积累音乐制作知识与实践。</p>
+    </div>
+  </div>
+</HandbookLayout>

@@ -1,0 +1,42 @@
+---
+id: adsr-envelope
+title: ADSR 包络发生器基础
+titleEn: Introduction to ADSR Envelopes
+description: 认识 Attack、Decay、Sustain 和 Release 如何随时间塑造声音。
+category: synthesis
+tags: [ADSR, Envelope, Synthesizer]
+difficulty: beginner
+createdAt: 2026-12-10
+updatedAt: 2026-12-10
+relatedArticles: []
+status: published
+sources: []
+---
+
+import Envelope from "../../components/music/Envelope";
+
+包络发生器（Envelope Generator）随时间改变一个参数，常用于控制音量，也可以控制滤波器或其他调制目标。ADSR 是一种常见的四阶段模型。
+
+<Envelope
+  client:load
+  attack={20}
+  decay={400}
+  sustain={0.65}
+  release={800}
+  interactive
+/>
+
+## 四个阶段
+
+- **Attack（起音）**：触发后从初始电平上升至峰值所需的时间。
+- **Decay（衰减）**：从峰值下降到 Sustain 电平所需的时间。
+- **Sustain（持续）**：按键保持期间的目标电平；它是电平，而不是时间。
+- **Release（释放）**：松开按键后电平回到零所需的时间。
+
+## 如何阅读曲线
+
+横轴表示时间，纵轴表示归一化电平。图中的持续段长度仅用于示意：实际长度取决于按键保持的时间。不同合成器的曲线形状和触发行为可能有所不同；此图使用简化的线性模型。
+
+## 实践
+
+尝试缩短 Attack 以观察更快的起音，或增加 Release 观察更长的尾音。这个演示不产生声音，重点是理解参数之间的关系。
