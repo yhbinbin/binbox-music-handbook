@@ -1,0 +1,27 @@
+---
+import { render } from "astro:content";
+import HandbookLayout from "../../layouts/HandbookLayout.astro";
+import { articleUrl, publishedArticles } from "../../lib/content/articles";
+import { categories } from "../../lib/content/categories";
+
+export async function getStaticPaths() {
+  const articles = await publishedArticles();
+  return articles.map((article, index) => ({ params: { slug: article.id }, props: { article, previous: articles[index - 1], next: articles[index + 1], articles } }));
+}
+const { article, previous, next, articles } = Astro.props;
+const { Content, headings } = await render(article);
+const category = categories.find((item) => item.id === article.data.category);
+const related = articles.filter((item) => article.data.relatedArticles.includes(item.data.id));
+---
+<HandbookLayout title={article.data.title} description={article.data.description}>
+  <div class="breadcrumbs"><a href="/">首页</a> / <a href={`/categories/${article.data.category}/`}>{category?.zh}</a></div>
+  <article>
+    <header class="article-header"><p class="eyebrow">{category?.title.toUpperCase()} / {article.data.difficulty.toUpperCase()}</p><h1>{article.data.title}</h1><p class="article-lede">{article.data.description}</p><div class="article-meta">{article.data.tags.map((tag) => <span>{tag}</span>)}</div></header>
+    <div class="prose"><Content /></div>
+    <footer class="article-footer"><p>更新于 <time datetime={article.data.updatedAt.toISOString()}>{article.data.updatedAt.toISOString().slice(0, 10)}</time></p><div class="article-pager">{previous && <a href={articleUrl(previous.id)}>← {previous.data.title}</a>}{next && <a href={articleUrl(next.id)}>{next.data.title} →</a>}</div></footer>
+  </article>
+  <div slot="aside"><p class="panel-label">ON THIS PAGE / 本页目录</p><nav aria-label="本页目录"><ul class="toc">{headings.filter((heading) => heading.depth === 2 || heading.depth === 3).map((heading) => <li class:list={[heading.depth === 3 && "toc-sub"]}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></nav>
+    <div class="aside-note"><strong>相关知识</strong>{related.length ? related.map((item) => <a href={articleUrl(item.id)}>{item.data.title}</a>) : <p>暂无关联文章。</p>}</div>
+    <div class="aside-note"><strong>参考资料</strong>{article.data.sources.length ? <ul>{article.data.sources.map((source) => <li>{source.url ? <a href={source.url}>{source.title}</a> : source.title}{source.note && ` · ${source.note}`}</li>)}</ul> : <p>暂无外部参考资料。</p>}</div>
+  </div>
+</HandbookLayout>
