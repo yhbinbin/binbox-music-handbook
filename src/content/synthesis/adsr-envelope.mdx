@@ -17,7 +17,14 @@ import Envelope from "../../components/music/Envelope";
 
 包络发生器（Envelope Generator）随时间改变一个参数，常用于控制音量，也可以控制滤波器或其他调制目标。ADSR 是一种常见的四阶段模型。
 
-<Envelope client:load attack={20} decay={400} sustain={0.65} release={800} interactive />
+<Envelope
+  client:load
+  attack={20}
+  decay={400}
+  sustain={0.65}
+  release={800}
+  interactive
+/>
 
 ## 四个阶段
 

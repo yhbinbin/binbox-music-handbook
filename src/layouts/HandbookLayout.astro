@@ -8,6 +8,7 @@ interface Props {
 }
 const { title, description = "交互式个人音乐制作百科" } = Astro.props;
 ---
+
 <!doctype html>
 <html lang="zh-CN">
   <head>
@@ -18,41 +19,80 @@ const { title, description = "交互式个人音乐制作百科" } = Astro.props
     <script is:inline>
       try {
         const theme = localStorage.getItem("theme");
-        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+        if (theme === "dark" || theme === "light")
+          document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="/">BINBOX <span> / MUSIC HANDBOOK</span></a>
+      <a class="brand" href="/">
+        BINBOX <span> / MUSIC HANDBOOK</span>
+      </a>
       <div class="top-actions">
-        <span class="search-placeholder" title="全文搜索将在后续阶段实现">搜索 / 待开放</span>
-        <button id="theme-toggle" type="button" aria-label="切换明暗主题">◐ <span>主题</span></button>
+        <span class="search-placeholder" title="全文搜索将在后续阶段实现">
+          搜索 / 待开放
+        </span>
+        <button id="theme-toggle" type="button" aria-label="切换明暗主题">
+          ◐ <span>主题</span>
+        </button>
       </div>
     </header>
     <div class="shell">
       <nav class="sidebar" aria-label="知识分类">
         <p class="panel-label">NAVIGATOR / 知识目录</p>
-        <a class="nav-home" href="/">⌂　手册首页</a>
+        <a class="nav-home" href="/">
+          ⌂　手册首页
+        </a>
         <details open>
-          <summary>知识分类 <span> / INDEX</span></summary>
-          <ul>{categories.map((category, index) => (
-            <li><a href={`/categories/${category.id}/`}><span class="nav-index">{String(index + 1).padStart(2, "0")}</span><span>{category.zh}<small>{category.title}</small></span></a></li>
-          ))}</ul>
+          <summary>
+            知识分类 <span> / INDEX</span>
+          </summary>
+          <ul>
+            {categories.map((category, index) => (
+              <li>
+                <a href={`/categories/${category.id}/`}>
+                  <span class="nav-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>
+                    {category.zh}
+                    <small>{category.title}</small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </details>
-        <a class="lab-link" href="/lab/">▦　组件实验室 <small>LABORATORY</small></a>
+        <a class="lab-link" href="/lab/">
+          ▦　组件实验室 <small>LABORATORY</small>
+        </a>
       </nav>
-      <main id="main-content"><slot /></main>
-      <aside class="context" aria-label="页面上下文"><slot name="aside"><p class="panel-label">HANDBOOK / 手册</p><p>从左侧目录探索知识，或前往组件实验室。</p></slot></aside>
+      <main id="main-content">
+        <slot />
+      </main>
+      <aside class="context" aria-label="页面上下文">
+        <slot name="aside">
+          <p class="panel-label">HANDBOOK / 手册</p>
+          <p>从左侧目录探索知识，或前往组件实验室。</p>
+        </slot>
+      </aside>
     </div>
-    <footer class="site-footer"><span>BINBOX MUSIC HANDBOOK</span><span>PERSONAL KNOWLEDGE SYSTEM / PHASE 0</span></footer>
+    <footer class="site-footer">
+      <span>BINBOX MUSIC HANDBOOK</span>
+      <span>PERSONAL KNOWLEDGE SYSTEM / PHASE 0</span>
+    </footer>
     <script>
       const button = document.querySelector<HTMLButtonElement>("#theme-toggle");
       button?.addEventListener("click", () => {
         const root = document.documentElement;
-        const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        const dark = root.dataset.theme
+          ? root.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
         root.dataset.theme = dark ? "light" : "dark";
-        try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+        try {
+          localStorage.setItem("theme", root.dataset.theme);
+        } catch {}
       });
     </script>
   </body>

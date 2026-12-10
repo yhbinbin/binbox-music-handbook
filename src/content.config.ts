@@ -17,15 +17,25 @@ const articles = defineCollection({
     updatedAt: z.coerce.date(),
     relatedArticles: z.array(z.string()).default([]),
     status: z.enum(["draft", "published"]),
-    sources: z.array(z.object({ title: z.string(), url: z.url().optional(), note: z.string().optional() })).default([]),
-    instrument: z.object({
-      brand: z.string().optional(),
-      model: z.string().optional(),
-      year: z.number().int().optional(),
-      synthesisType: z.string().optional(),
-      softwareEmulations: z.array(z.string()).optional(),
-      manual: z.string().optional(),
-    }).optional(),
+    sources: z
+      .array(
+        z.object({
+          title: z.string(),
+          url: z.url().optional(),
+          note: z.string().optional(),
+        }),
+      )
+      .default([]),
+    instrument: z
+      .object({
+        brand: z.string().optional(),
+        model: z.string().optional(),
+        year: z.number().int().optional(),
+        synthesisType: z.string().optional(),
+        softwareEmulations: z.array(z.string()).optional(),
+        manual: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 
